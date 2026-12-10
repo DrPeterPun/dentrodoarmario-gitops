@@ -3,7 +3,8 @@ kind: Deployment
 metadata:
   name: mtgo-verify
 spec:
-  replicas: 1
+  # The collector holds the only MTGO session this node can run.
+  replicas: 0
   strategy:
     type: Recreate
   selector:
