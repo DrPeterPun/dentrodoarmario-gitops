@@ -21,4 +21,4 @@ patches:
 images:
   - name: local/mickey2
     newName: ghcr.io/mfjess/mickey2
-    newTag: latest
+    newTag: b1c1fe182fd8b74c1c46cc89a24917c27c3fcbcc
