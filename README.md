@@ -23,6 +23,9 @@ apps/mc-router/
 apps/wireguard/
   base/                    # UDP 41820 VPN gateway
   overlays/production/
+apps/mickey2/
+  base/                    # Disney Bros Discord bot
+  overlays/production/
 ```
 
 ApplicationSet creates one Application per overlay:
@@ -35,6 +38,7 @@ ApplicationSet creates one Application per overlay:
 | `apps/second-star/overlays/production` | `second-star-production` | `second-star-production` |
 | `apps/mc-router/overlays/production` | `mc-router-production` | `mc-router-production` |
 | `apps/wireguard/overlays/production` | `wireguard-production` | `wireguard-production` |
+| `apps/mickey2/overlays/production` | `mickey2-production` | `mickey2-production` |
 
 There is no staging overlay. Each world is bound to a host path on node `dentrodoarmario` (`/home/serverino/mc_batalhanaval` and `/home/serverino/mc_disneybros`). A second environment would need different disks and a different LAN port/IP.
 
@@ -84,6 +88,7 @@ kubectl kustomize apps/mtgo/overlays/production
 kubectl kustomize apps/wireguard/overlays/production
 kubectl kustomize apps/second-star/overlays/production
 kubectl kustomize apps/mc-router/overlays/production
+kubectl kustomize apps/mickey2/overlays/production
 ```
 
 ## MTGO stack
@@ -157,3 +162,22 @@ Defaults, unless `.env` already sets them:
 The running secret is not updated by a git merge. Run the script again after changing those URLs, then restart the web and API pods so Encanto rewrites `config.js`.
 
 Discord login uses `https://secondstar.pt/api/auth/discord/callback`. Add that exact redirect in the Discord application. Discord rejects any other `http://` redirect except `localhost`. The certificate has to be ready, and `secondstar.pt` has to resolve to this cluster, before that login can finish.
+
+## Mickey2
+
+Disney Bros Discord bot from `MFJess/Mickey2`. The image is published as `ghcr.io/mfjess/mickey2`. ApplicationSet creates `mickey2-production`. The bot has no Service or Ingress; it only needs outbound HTTPS to Discord and HTTP to Merlin.
+
+The app secret is not in git. Create it from a `.env`, a token zip, or `DISCORD_TOKEN` in the environment:
+
+```bash
+apps/mickey2/scripts/create-secret.sh /path/to/bt.zip
+```
+
+The script copies `ghcr-pull` from `second-star-production` when `GHCR_USER` / `GHCR_TOKEN` are not set. Defaults, unless the env file already sets them:
+
+| Key | Value |
+|---|---|
+| `MERLIN_URL` | `http://second-star-api.second-star-production.svc.cluster.local:3010` |
+| `MINECRAFT_IP` | `minecraft.pbpereira.pt` |
+
+`EXCEL_MARATONA` is optional. Restart the pod after changing the secret.
