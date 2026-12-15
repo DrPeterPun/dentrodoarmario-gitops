@@ -26,8 +26,10 @@ spec:
           env:
             - name: TZ
               value: Europe/Lisbon
+            - name: PYTHONUNBUFFERED
+              value: "1"
           resources:
             requests:
               memory: "128Mi"
             limits:
-              memory: "512Mi"
+              memory: "256Mi"
