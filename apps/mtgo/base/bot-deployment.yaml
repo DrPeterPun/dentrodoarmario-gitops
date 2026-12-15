@@ -3,9 +3,9 @@ kind: Deployment
 metadata:
   name: mtgo-bot
 spec:
-  # One MTGO client fits on this node. mtgo-verify sends the whispers.
-  # This process also polls that queue, so leave it at 0 while the verifier runs.
-  replicas: 0
+  # One MTGO client fits on this node. This process collects match results.
+  # mtgo-verify stays at 0 so the collector can have the memory.
+  replicas: 1
   strategy:
     type: Recreate
   selector:
@@ -74,6 +74,8 @@ spec:
               value: db
             - name: MTGO_HEADLESS
               value: "true"
+            - name: MTGO_ROLE
+              value: collect
             - name: RESOLUTION
               value: 1280x1024x24
             - name: MTGO_ALIVE_LOG

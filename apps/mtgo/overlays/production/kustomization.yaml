@@ -13,10 +13,10 @@ patches:
 images:
 - name: local/meta-stats
   newName: ghcr.io/mtgometastats/meta-stats
-  newTag: 202a33004df8a4a710bcdd3b5f9a1b6aec6e5de5
+  newTag: 6628821fbd94f7d00acd678438011a30ca992e9f
 - name: local/mtgosdk
   newName: ghcr.io/mtgometastats/mtgo-bot
-  newTag: 42810ffa982ea419083636a932449771f25950f3
+  newTag: 173f145e15d551d922df35087ca78a574cebb736
 - name: postgres
   newName: postgres
   newTag: "16"
