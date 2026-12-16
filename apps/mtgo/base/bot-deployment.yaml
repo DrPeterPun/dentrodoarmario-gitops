@@ -4,7 +4,7 @@ metadata:
   name: mtgo-bot
 spec:
   # One MTGO client fits on this node. This process collects match results.
-  # mtgo-verify stays at 0 so the collector can have the memory.
+  # Account verification runs on dentrodoarluigi.
   replicas: 1
   strategy:
     type: Recreate

@@ -13,6 +13,8 @@ resources:
   - wine-verify-pvc.yaml
   - sdk-pv.yaml
   - sdk-pvc.yaml
+  - sdk-verify-pv.yaml
+  - sdk-verify-pvc.yaml
   - card-images-pv.yaml
   - card-images-pvc.yaml
   - logs-pv.yaml
