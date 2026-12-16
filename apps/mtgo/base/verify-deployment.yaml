@@ -3,8 +3,9 @@ kind: Deployment
 metadata:
   name: mtgo-verify
 spec:
-  # The collector holds the only MTGO session this node can run.
-  replicas: 0
+  # Account verification runs on dentrodoarluigi. The collector keeps
+  # the only MTGO session on dentrodoarmario.
+  replicas: 1
   strategy:
     type: Recreate
   selector:
@@ -18,7 +19,7 @@ spec:
         container.apparmor.security.beta.kubernetes.io/mtgobot: unconfined
     spec:
       nodeSelector:
-        kubernetes.io/hostname: dentrodoarmario
+        kubernetes.io/hostname: dentrodoarluigi
       securityContext:
         fsGroup: 1000
       initContainers:
@@ -106,7 +107,7 @@ spec:
             requests:
               memory: "1Gi"
             limits:
-              memory: "8Gi"
+              memory: "6Gi"
           startupProbe:
             exec:
               command: ["bash", "/workspace/scripts/mtgo-alive.sh"]
@@ -122,7 +123,7 @@ spec:
       volumes:
         - name: sdk
           persistentVolumeClaim:
-            claimName: mtgo-sdk-pvc
+            claimName: mtgo-sdk-verify-pvc
         - name: dotenv
           secret:
             secretName: mtgo-verify-dotenv
