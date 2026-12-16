@@ -118,12 +118,12 @@ spec:
             periodSeconds: 300
             timeoutSeconds: 30
             failureThreshold: 6
-          # Same crash check as the collector, run often enough that a dead
-          # client is restarted inside the five-minute verification window.
+          # Same crash check and interval as the collector. Login can fail
+          # this check, and the startup probe allows that until the session connects.
           livenessProbe:
             exec:
               command: ["bash", "/workspace/scripts/mtgo-alive.sh"]
-            periodSeconds: 60
+            periodSeconds: 300
             timeoutSeconds: 30
             failureThreshold: 2
       volumes:
