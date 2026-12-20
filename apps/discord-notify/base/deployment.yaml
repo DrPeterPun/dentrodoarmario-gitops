@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: discord-notify
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: discord-notify
+  template:
+    metadata:
+      labels:
+        app: discord-notify
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: dentrodoarmario
+      containers:
+        - name: discord-notify
+          image: local/discord-notify:1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          env:
+            - name: DISCORD_RECIPIENT_ID
+              value: "148209061207343104"
+            - name: DISCORD_APPLICATION_ID
+              valueFrom:
+                secretKeyRef:
+                  name: discord-notify-env
+                  key: DISCORD_APPLICATION_ID
+            - name: DISCORD_BOT_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: discord-notify-env
+                  key: DISCORD_BOT_TOKEN
+            - name: NOTIFY_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: discord-notify-env
+                  key: NOTIFY_TOKEN
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          resources:
+            requests:
+              memory: 64Mi
+            limits:
+              memory: 256Mi
