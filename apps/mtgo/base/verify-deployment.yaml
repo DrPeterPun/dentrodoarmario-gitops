@@ -90,8 +90,10 @@ spec:
                   key: PASSWORD
             - name: RESOLUTION
               value: 1280x1024x24
-            - name: MTGO_ALIVE_LOG
-              value: /var/log/mtgo/mtgo-alive.log
+            - name: MTGO_LOG_DIR
+              value: /var/log/mtgo
+            - name: MTGO_LOG_SERVICE
+              value: verifier
           volumeMounts:
             - name: sdk
               mountPath: /MTGOSDK
@@ -141,7 +143,8 @@ spec:
             medium: Memory
             sizeLimit: 2Gi
         - name: alive-log
-          emptyDir: {}
+          persistentVolumeClaim:
+            claimName: mtgo-logs-verify-pvc
         - name: wine
           persistentVolumeClaim:
             claimName: mtgo-wine-verify-pvc
