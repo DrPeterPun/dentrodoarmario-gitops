@@ -50,9 +50,15 @@ spec:
                   key: DATABASE_URL
             - name: CARD_IMAGE_DIR
               value: /data/card-images
+            - name: MTGO_LOG_DIR
+              value: /var/log/mtgo
+            - name: TZ
+              value: Europe/Lisbon
           volumeMounts:
             - name: card-images
               mountPath: /data/card-images
+            - name: service-logs
+              mountPath: /var/log/mtgo
           ports:
             - containerPort: 8000
           readinessProbe:
@@ -70,3 +76,6 @@ spec:
         - name: card-images
           persistentVolumeClaim:
             claimName: mtgo-card-images-pvc
+        - name: service-logs
+          persistentVolumeClaim:
+            claimName: mtgo-logs-pvc

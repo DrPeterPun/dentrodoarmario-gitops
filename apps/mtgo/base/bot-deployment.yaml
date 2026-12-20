@@ -78,8 +78,10 @@ spec:
               value: collect
             - name: RESOLUTION
               value: 1280x1024x24
-            - name: MTGO_ALIVE_LOG
-              value: /var/log/mtgo/mtgo-alive.log
+            - name: MTGO_LOG_DIR
+              value: /var/log/mtgo
+            - name: MTGO_LOG_SERVICE
+              value: mtgobot
           volumeMounts:
             - name: sdk
               mountPath: /MTGOSDK

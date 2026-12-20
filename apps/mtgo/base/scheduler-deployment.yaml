@@ -56,9 +56,15 @@ spec:
                   key: NOTIFY_TOKEN
             - name: DISCORD_RECIPIENT_ID
               value: "148209061207343104"
+            - name: MTGO_LOG_DIR
+              value: /var/log/mtgo
+            - name: TZ
+              value: Europe/Lisbon
           volumeMounts:
             - name: card-images
               mountPath: /data/card-images
+            - name: service-logs
+              mountPath: /var/log/mtgo
           resources:
             requests:
               memory: "256Mi"
@@ -68,3 +74,6 @@ spec:
         - name: card-images
           persistentVolumeClaim:
             claimName: mtgo-card-images-pvc
+        - name: service-logs
+          persistentVolumeClaim:
+            claimName: mtgo-logs-pvc

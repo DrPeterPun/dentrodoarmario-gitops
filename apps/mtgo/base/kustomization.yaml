@@ -19,6 +19,8 @@ resources:
   - card-images-pvc.yaml
   - logs-pv.yaml
   - logs-pvc.yaml
+  - logs-verify-pv.yaml
+  - logs-verify-pvc.yaml
   - bot-deployment.yaml
   - verify-deployment.yaml
   - web-deployment.yaml
