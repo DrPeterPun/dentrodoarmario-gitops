@@ -13,7 +13,7 @@ patches:
 images:
 - name: local/meta-stats
   newName: ghcr.io/mtgometastats/meta-stats
-  newTag: d900999e65f0bbb42f45983e4e3eb832769077b0
+  newTag: da9ea918feb025a9f4d2791c53521944b09880dc
 - name: local/mtgosdk
   newName: ghcr.io/mtgometastats/mtgo-bot
   newTag: 31ee836fdc9f6c1dbedf58123a26f4ad2400c56c
