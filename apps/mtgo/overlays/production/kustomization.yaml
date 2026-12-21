@@ -16,7 +16,7 @@ images:
   newTag: b94450b9aceacde416a851cfb402616b03b05bfe
 - name: local/mtgosdk
   newName: ghcr.io/mtgometastats/mtgo-bot
-  newTag: 6c42c3e363d565f1126dfd13eb71095a0506aa8c
+  newTag: 60a081223285b9ed3f89a36df64ca2d107eb62ab
 - name: postgres
   newName: postgres
   newTag: "16"
