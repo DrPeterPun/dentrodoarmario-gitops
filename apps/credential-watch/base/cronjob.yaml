@@ -1,0 +1,58 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: credential-watch
+spec:
+  schedule: "0 8 * * *"
+  timeZone: Europe/Lisbon
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      ttlSecondsAfterFinished: 86400
+      template:
+        metadata:
+          labels:
+            app: credential-watch
+        spec:
+          nodeSelector:
+            kubernetes.io/hostname: dentrodoarmario
+          serviceAccountName: credential-watch
+          restartPolicy: OnFailure
+          containers:
+            - name: watch
+              image: python:3.12-slim
+              imagePullPolicy: IfNotPresent
+              command: ["python", "/app/watch.py"]
+              env:
+                - name: CREDENTIALS_PATH
+                  value: /config/credentials.json
+                - name: DISCORD_NOTIFY_URL
+                  value: http://discord-notify.discord-notify-production.svc.cluster.local:8080
+                - name: DISCORD_NOTIFY_TOKEN
+                  valueFrom:
+                    secretKeyRef:
+                      name: discord-notify-env
+                      key: NOTIFY_TOKEN
+                - name: DISCORD_RECIPIENT_ID
+                  value: "148209061207343104"
+              volumeMounts:
+                - name: app
+                  mountPath: /app
+                - name: config
+                  mountPath: /config
+              resources:
+                requests:
+                  memory: 32Mi
+                limits:
+                  memory: 128Mi
+          volumes:
+            - name: app
+              configMap:
+                name: credential-watch-app
+                defaultMode: 0755
+            - name: config
+              configMap:
+                name: credential-watch-config
