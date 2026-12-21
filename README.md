@@ -23,6 +23,9 @@ apps/mc-router/
 apps/wireguard/
   base/                    # UDP 41820 VPN gateway
   overlays/production/
+apps/credential-watch/
+  base/                    # daily credential expiry CronJob
+  overlays/production/
 ```
 
 ApplicationSet creates one Application per overlay:
@@ -35,6 +38,7 @@ ApplicationSet creates one Application per overlay:
 | `apps/second-star/overlays/production` | `second-star-production` | `second-star-production` |
 | `apps/mc-router/overlays/production` | `mc-router-production` | `mc-router-production` |
 | `apps/wireguard/overlays/production` | `wireguard-production` | `wireguard-production` |
+| `apps/credential-watch/overlays/production` | `credential-watch-production` | `credential-watch-production` |
 
 There is no staging overlay. Each world is bound to a host path on node `dentrodoarmario` (`/home/serverino/mc_batalhanaval` and `/home/serverino/mc_disneybros`). A second environment would need different disks and a different LAN port/IP.
 
@@ -84,6 +88,7 @@ kubectl kustomize apps/mtgo/overlays/production
 kubectl kustomize apps/wireguard/overlays/production
 kubectl kustomize apps/second-star/overlays/production
 kubectl kustomize apps/mc-router/overlays/production
+kubectl kustomize apps/credential-watch/overlays/production
 ```
 
 ## MTGO stack
