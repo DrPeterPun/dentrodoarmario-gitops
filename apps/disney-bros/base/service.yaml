@@ -7,6 +7,11 @@ spec:
   selector:
     app: minecraft-disneybros
   ports:
-    - port: 25565
+    - name: minecraft
+      port: 25565
       targetPort: 25565
+      protocol: TCP
+    - name: stats
+      port: 8080
+      targetPort: 8080
       protocol: TCP

@@ -32,6 +32,10 @@ spec:
               value: "26.2"
             - name: MOTD
               value: "DisneyBros mc server 26.2 9/9/2026"
+            - name: USE_AIKAR_FLAGS
+              value: "true"
+            - name: PAUSE_WHEN_EMPTY_SECONDS
+              value: "0"
           ports:
             - containerPort: 25565
           volumeMounts:
@@ -42,7 +46,41 @@ spec:
               memory: "6Gi"
             limits:
               memory: "7Gi"
+        - name: stats
+          image: node:22-alpine
+          command: ["node", "/collector/server.js"]
+          env:
+            - name: DATA_DIR
+              value: /data
+            - name: PORT
+              value: "8080"
+            - name: INTERVAL_MS
+              value: "600000"
+          ports:
+            - name: stats
+              containerPort: 8080
+          volumeMounts:
+            - name: data
+              mountPath: /data
+              readOnly: true
+            - name: collector
+              mountPath: /collector
+              readOnly: true
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          resources:
+            requests:
+              memory: "64Mi"
+            limits:
+              memory: "256Mi"
       volumes:
         - name: data
           persistentVolumeClaim:
             claimName: minecraft-disneybros-pvc
+        - name: collector
+          configMap:
+            name: minecraft-stats-collector

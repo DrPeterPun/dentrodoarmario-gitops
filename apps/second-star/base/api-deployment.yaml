@@ -33,6 +33,9 @@ spec:
           envFrom:
             - secretRef:
                 name: second-star-env
+          env:
+            - name: MINECRAFT_STATS_URL
+              value: http://minecraft-disneybros.disney-bros-production.svc.cluster.local:8080/stats
           ports:
             - containerPort: 3000
           readinessProbe:
