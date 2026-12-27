@@ -5,6 +5,12 @@ resources:
   - pvc.yaml
   - deployment.yaml
   - service.yaml
+configMapGenerator:
+  - name: minecraft-stats-collector
+    files:
+      - stats/server.js
+      - stats/stats-collect.js
+      - stats/rcon.js
 images:
   - name: itzg/minecraft-server
     newName: itzg/minecraft-server
