@@ -36,10 +36,10 @@ patches:
 images:
 - name: local/second-star-encanto
   newName: ghcr.io/mfjess/second-star-encanto
-  newTag: 5c1177e026263ffb820cc0687af84816dc41e80c
+  newTag: f374545e6e23dc132009a1b72b47ecc463a385cc
 - name: local/second-star-merlin
   newName: ghcr.io/mfjess/second-star-merlin
-  newTag: 5c1177e026263ffb820cc0687af84816dc41e80c
+  newTag: f374545e6e23dc132009a1b72b47ecc463a385cc
 - name: postgres
   newName: postgres
   newTag: "16"
